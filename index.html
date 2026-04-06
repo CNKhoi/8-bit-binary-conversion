@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyển đổi Nhị phân 8 bit</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+    <h2 class="text-center mb-4">Chuyển đổi Nhị phân 8 bit</h2>
+    
+    <div class="form-group">
+        <label for="textInput">Nhập văn bản:</label>
+        <input type="text" class="form-control" id="textInput">
+        <button class="btn btn-primary mt-2" onclick="convertToBinary()">Chuyển đổi</button>
+        <p id="binaryOutput" class="mt-3">Kết quả nhị phân: </p>
+    </div>
+
+    <hr>
+
+    <div class="form-group">
+        <label for="binaryInput">Nhập nhị phân:</label>
+        <input type="text" class="form-control" id="binaryInput">
+        <button class="btn btn-success mt-2" onclick="decodeBinary()">Giải mã</button>
+        <p id="decodedOutput" class="mt-3">Kết quả giải mã: </p>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        function convertToBinary() {
+            const textInput = document.getElementById('textInput').value;
+            let binaryResult = '';
+            for (let i = 0; i < textInput.length; i++) {
+                const binaryChar = textInput.charCodeAt(i).toString(2).padStart(8, '0');
+                binaryResult += binaryChar + ' ';
+            }
+            document.getElementById('binaryOutput').textContent = `Nhị phân 8 bit: ${binaryResult}`;
+        }
+
+        function decodeBinary() {
+            const binaryInput = document.getElementById('binaryInput').value;
+            const binaryArray = binaryInput.split(' ');
+            let decodedResult = '';
+            for (let i = 0; i < binaryArray.length; i++) {
+                const decimalChar = parseInt(binaryArray[i], 2);
+                decodedResult += String.fromCharCode(decimalChar);
+            }
+            document.getElementById('decodedOutput').textContent = `Kết quả giải mã: ${decodedResult}`;
+        }
+    </script>
+</body>
+</html>
